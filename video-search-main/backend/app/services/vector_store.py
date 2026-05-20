@@ -65,8 +65,8 @@ class VectorStore:
         return faiss_index
 
     
-    def search(self, query_embedding: np.ndarray, k: int=10, 
-               video_id: Optional[str] = None, min_similarity: float = 0.2, 
+    def search(self, query_embedding: np.ndarray, k: int=20,
+               video_id: Optional[str] = None, min_similarity: float = 0.2,
                db: Session = None) -> List[dict]:
         """
         Search for similar embeddings using database for metadata lookups.

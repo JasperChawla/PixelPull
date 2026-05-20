@@ -47,72 +47,71 @@
 }
 
 @layer base {
+  /* ── Light theme ──────────────────────────────────────────────────────────── */
   :root {
-    --background: hsl(225 6% 23%);
-    /* #343541 */
-    --foreground: hsl(0 0% 100%);
-    --card: hsl(225 6% 23%);
-    --card-foreground: hsl(0 0% 100%);
-    --popover: hsl(225 6% 23%);
-    --popover-foreground: hsl(0 0% 100%);
-    --primary: hsl(0 0% 100%);
-    --primary-foreground: hsl(225 6% 13%);
-    --secondary: hsl(220 8% 13%);
-    /* Vary lightly */
-    --secondary-foreground: hsl(0 0% 100%);
-    --muted: hsl(220 8% 13%);
-    --muted-foreground: hsl(215 20% 65%);
-    --accent: hsl(220 8% 13%);
-    --accent-foreground: hsl(0 0% 100%);
-    --destructive: hsl(0 62.8% 30.6%);
+    --background: hsl(0 0% 98%);
+    --foreground: hsl(224 71% 4%);
+    --card: hsl(0 0% 100%);
+    --card-foreground: hsl(224 71% 4%);
+    --popover: hsl(0 0% 100%);
+    --popover-foreground: hsl(224 71% 4%);
+    --primary: hsl(352 100% 38%);          /* Fox Crimson #C20017 */
+    --primary-foreground: hsl(0 0% 100%);
+    --secondary: hsl(220 14% 95%);
+    --secondary-foreground: hsl(224 71% 4%);
+    --muted: hsl(220 14% 95%);
+    --muted-foreground: hsl(220 9% 46%);
+    --accent: hsl(220 14% 95%);
+    --accent-foreground: hsl(224 71% 4%);
+    --destructive: hsl(0 84% 60%);
     --destructive-foreground: hsl(0 0% 98%);
-    --border: hsl(217 12% 25%);
-    --input: hsl(217 12% 25%);
-    --ring: hsl(212.7 26.8% 83.9%);
+    --border: hsl(220 13% 91%);
+    --input: hsl(220 13% 91%);
+    --ring: hsl(352 100% 38%);
     --radius: 0.5rem;
-    --sidebar: hsl(220 8% 13%);
-    /* #202123 */
-    --sidebar-foreground: hsl(0 0% 100%);
-    --sidebar-primary: hsl(0 0% 100%);
-    --sidebar-primary-foreground: hsl(225 6% 13%);
-    --sidebar-accent: hsl(225 6% 23%);
-    /* lighter for hover */
-    --sidebar-accent-foreground: hsl(0 0% 100%);
-    --sidebar-border: hsl(217 12% 25%);
-    --sidebar-ring: hsl(212.7 26.8% 83.9%);
+    --sidebar: hsl(220 14% 96%);
+    --sidebar-foreground: hsl(224 71% 4%);
+    --sidebar-primary: hsl(352 100% 38%);
+    --sidebar-primary-foreground: hsl(0 0% 100%);
+    --sidebar-accent: hsl(220 14% 91%);
+    --sidebar-accent-foreground: hsl(224 71% 4%);
+    --sidebar-border: hsl(220 13% 91%);
+    --sidebar-ring: hsl(352 100% 38%);
+    --sidebar-glass-bg: rgba(255, 255, 255, 0.3);
+    --sidebar-glass-border: rgba(0, 0, 0, 0.08);
   }
 
-  /* Force dark mode */
+  /* ── Dark theme ───────────────────────────────────────────────────────────── */
   .dark {
-    --background: hsl(225 6% 23%);
-    /* #343541 */
+    --background: hsl(216 100% 4%);        /* #000814 — matches BackgroundEffects base */
     --foreground: hsl(0 0% 100%);
-    --card: hsl(225 6% 23%);
+    --card: hsl(220 20% 10%);              /* Slightly lighter than #000814 for card surfaces */
     --card-foreground: hsl(0 0% 100%);
-    --popover: hsl(225 6% 23%);
+    --popover: hsl(220 20% 10%);
     --popover-foreground: hsl(0 0% 100%);
-    --primary: hsl(0 0% 100%);
-    --primary-foreground: hsl(225 6% 13%);
-    --secondary: hsl(220 8% 13%);
+    --primary: hsl(352 100% 38%);          /* Fox Crimson #C20017 */
+    --primary-foreground: hsl(0 0% 100%);
+    --secondary: hsl(220 18% 14%);
     --secondary-foreground: hsl(0 0% 100%);
-    --muted: hsl(220 8% 13%);
-    --muted-foreground: hsl(215 20% 65%);
-    --accent: hsl(220 8% 13%);
+    --muted: hsl(220 18% 14%);
+    --muted-foreground: hsl(215 20% 60%);
+    --accent: hsl(220 18% 14%);
     --accent-foreground: hsl(0 0% 100%);
     --destructive: hsl(0 62.8% 30.6%);
     --destructive-foreground: hsl(0 0% 98%);
-    --border: hsl(217 12% 25%);
-    --input: hsl(217 12% 25%);
-    --ring: hsl(212.7 26.8% 83.9%);
-    --sidebar: hsl(220 8% 13%);
-    /* #202123 */
+    --border: hsl(217 20% 18%);
+    --input: hsl(217 20% 16%);
+    --ring: hsl(352 100% 38%);
+    --sidebar: hsl(216 100% 4%);
     --sidebar-foreground: hsl(0 0% 100%);
-    --sidebar-primary: hsl(0 0% 100%);
-    --sidebar-primary-foreground: hsl(225 6% 13%);
-    --sidebar-accent: hsl(225 6% 23%);
+    --sidebar-primary: hsl(352 100% 38%);
+    --sidebar-primary-foreground: hsl(0 0% 100%);
+    --sidebar-accent: hsl(220 20% 12%);
     --sidebar-accent-foreground: hsl(0 0% 100%);
-    --sidebar-border: hsl(217 12% 25%);
-    --sidebar-ring: hsl(212.7 26.8% 83.9%);
+    --sidebar-border: hsl(217 20% 18%);
+    --sidebar-ring: hsl(352 100% 38%);
+    --sidebar-glass-bg: rgba(0, 8, 20, 0.6);
+    --sidebar-glass-border: rgba(255, 255, 255, 0.06);
   }
 }
 
@@ -122,6 +121,56 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
+    background: #000814;
   }
+}
+
+/* ── Mouse-tracking radial gradient (follows cursor via --mx/--my set in JS) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    600px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 57, 152, 0.12),
+    rgba(194, 0, 23, 0.06) 35%,
+    transparent 65%
+  );
+}
+
+/* ── Subtle noise texture overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Drifting orb animations ─────────────────────────────────────────────── */
+
+@keyframes drift1 {
+  to { transform: translate(-60px, 50px); }
+}
+
+@keyframes drift2 {
+  to { transform: translate(50px, -30px); }
+}
+
+@keyframes drift3 {
+  to { transform: translate(60px, 30px); }
+}
+
+/* ── Sparkle animation ───────────────────────────────────────────────────── */
+
+@keyframes sparkle-pop {
+  0%   { transform: translate(-50%, -50%) scale(0) rotate(-15deg); opacity: 0; }
+  30%  { transform: translate(-50%, -50%) scale(1.1) rotate(5deg);  opacity: 1; }
+  60%  { transform: translate(-50%, -50%) scale(1)   rotate(0deg);  opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(0)   rotate(15deg); opacity: 0; }
 }

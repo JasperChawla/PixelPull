@@ -146,17 +146,66 @@ class EmbeddingGenerator:
     def compute_similarity(self, embedding1: np.ndarray, embedding2: np.ndarray) -> float:
         """
         Compute cosine similarity between two normalized embeddings.
-        
+
         Args:
             embedding1: First normalized embedding
             embedding2: Second normalized embedding
-            
+
         Returns:
             Cosine similarity score (0.0 to 1.0)
         """
         # for normalized vectors, dot product = cosine similarity
         similarity = np.dot(embedding1, embedding2)
         return float(similarity)
+
+    def rerank(self, query: str, frame_paths: list, original_scores: list, top_k: int = 10) -> list:
+        """
+        Rerank candidate frames by computing fresh exact cosine similarity scores.
+
+        Takes the same CLIP model already loaded and re-encodes each frame from
+        disk, giving a second independent ranking signal for RRF fusion.
+
+        Args:
+            query: The search query text
+            frame_paths: Ordered list of frame file paths (matches search_results order)
+            original_scores: Original CLIP similarity scores in the same order
+            top_k: Maximum number of results to return
+
+        Returns:
+            List of (original_index, reranked_score) tuples sorted descending by score.
+            original_index maps back to the position in frame_paths / search_results.
+            Missing frame files are skipped with a warning; if ALL frames are missing
+            the original top_k ordering is returned unchanged.
+        """
+        # Separate valid paths from missing ones — skip missing gracefully
+        valid_pairs = []  # (original_index, path)
+        for i, path in enumerate(frame_paths):
+            if path and os.path.exists(path):
+                valid_pairs.append((i, path))
+            else:
+                print(f"⚠️  Reranker: skipping missing frame [{i}]: {path!r}")
+
+        if not valid_pairs:
+            print("⚠️  Reranker: no valid frames found, returning original order")
+            return [(i, original_scores[i]) for i in range(min(top_k, len(original_scores)))]
+
+        valid_indices = [p[0] for p in valid_pairs]
+        valid_file_paths = [p[1] for p in valid_pairs]
+
+        # Fresh text embedding for the query
+        text_embedding = self.generate_text_embedding(query)
+
+        # Fresh image embeddings in one batch pass (GPU-efficient)
+        image_embeddings = self.generate_image_embeddings_batch(valid_file_paths)
+
+        # Exact cosine similarity — embeddings are already L2-normalised, so dot = cosine
+        scored = []
+        for original_i, img_emb in zip(valid_indices, image_embeddings):
+            score = float(np.dot(text_embedding, img_emb))
+            scored.append((original_i, score))
+
+        scored.sort(key=lambda x: x[1], reverse=True)
+        return scored[:top_k]
 
 
 # Global instance (singleton pattern for efficiency)

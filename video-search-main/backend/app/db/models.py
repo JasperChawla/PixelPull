@@ -42,3 +42,19 @@ class EmbeddingMetadata(Base):
     # relationship
     frame = relationship("Frame", back_populates="embedding")
     # did not write for video here as, we dont need it; Redundant relationship
+
+class SearchEval(Base):
+    __tablename__ = "search_evals"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    timestamp = Column(String, nullable=False)
+    query = Column(String, nullable=False)
+    result_count = Column(Integer, nullable=False)
+    avg_similarity = Column(Float, nullable=False)
+    max_similarity = Column(Float, nullable=False)
+    min_similarity = Column(Float, nullable=False)
+    score_spread = Column(Float, nullable=False)
+    timestamp_diversity = Column(Float, nullable=False)
+    relevancy_score = Column(Float, nullable=False)
+    latency_ms = Column(Integer, nullable=False)
+    loss_bucket = Column(String, nullable=False)

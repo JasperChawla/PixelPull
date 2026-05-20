@@ -1,62 +1,112 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Upload, Settings, Video, LogOut } from "lucide-react";
+import { BarChart2, Home, Upload, Settings, Video, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 
-const sidebarItems = [
-  { icon: Home, label: "Home", href: "/" },
-  { icon: Upload, label: "Upload", href: "/upload" },
+const navItems = [
+  { icon: Home,      label: "Home",   href: "/" },
+  { icon: Upload,    label: "Upload", href: "/upload" },
+  { icon: BarChart2, label: "Eval",   href: "/eval" },
 ];
 
 export function Sidebar() {
-  const pathname = usePathname();
+  const pathname  = usePathname();
+  const [expanded, setExpanded] = useState(false);
+
+  // Text fades in after width starts expanding (150ms delay),
+  // fades out immediately when collapsing.
+  const textStyle: React.CSSProperties = {
+    opacity:    expanded ? 1 : 0,
+    transition: `opacity 200ms ease ${expanded ? "150ms" : "0ms"}`,
+    whiteSpace: "nowrap",
+    overflow:   "hidden",
+  };
 
   return (
-    <div className="flex h-screen w-64 flex-col justify-between border-r bg-sidebar text-sidebar-foreground">
-      <div className="p-6">
-        <div className="flex items-center gap-2 font-bold text-xl mb-8">
-          <div className="p-2 bg-primary rounded-lg">
-            <Video className="w-5 h-5 text-primary-foreground" />
+    <div
+      className="fixed left-0 top-0 h-screen z-40 flex flex-col justify-between overflow-hidden py-4"
+      style={{
+        width:               expanded ? "220px" : "64px",
+        transition:          "width 250ms ease",
+        opacity:             expanded ? 1 : 0.7,
+        background:          expanded ? "rgba(0, 8, 20, 0.8)" : "rgba(0, 8, 20, 0.6)",
+        backdropFilter:      "blur(16px)",
+        WebkitBackdropFilter:"blur(16px)",
+        borderRight:         "1px solid rgba(255, 255, 255, 0.06)",
+      }}
+      onMouseEnter={() => setExpanded(true)}
+      onMouseLeave={() => setExpanded(false)}
+    >
+
+      {/* ── Top: logo + primary nav ───────────────────────────────────── */}
+      <div>
+        {/* Logo row */}
+        <div className="flex items-center h-12 px-4 mb-4">
+          <div className="shrink-0 p-2 bg-primary rounded-lg">
+            <Video className="w-5 h-5 text-white" />
           </div>
-          <span>VideoManager</span>
+          <span className="ml-3 font-bold text-xl text-white" style={textStyle}>
+            PixelPull
+          </span>
         </div>
 
-        <nav className="flex flex-col gap-2">
-          {sidebarItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = pathname === item.href;
-
+        {/* Nav items */}
+        <nav className="flex flex-col gap-1 px-2">
+          {navItems.map(({ icon: Icon, label, href }) => {
+            const isActive = pathname === href;
             return (
-              <Link key={item.href} href={item.href}>
-                <Button
-                  variant={isActive ? "secondary" : "ghost"}
-                  className={cn(
-                    "w-full justify-start gap-3 cursor-pointer",
-                    isActive && "bg-sidebar-accent text-sidebar-accent-foreground"
-                  )}
-                >
-                  <Icon className="w-5 h-5" />
-                  {item.label}
-                </Button>
+              <Link
+                key={href}
+                href={href}
+                className={cn(
+                  "flex items-center h-10 px-3 rounded-lg transition-colors duration-200",
+                  isActive
+                    ? "bg-white/15 text-white"
+                    : "text-white hover:bg-white/10"
+                )}
+              >
+                <Icon className="w-5 h-5 shrink-0" />
+                <span className="ml-3 text-sm font-medium" style={textStyle}>
+                  {label}
+                </span>
               </Link>
             );
           })}
         </nav>
       </div>
 
-      <div className="p-6 border-t border-sidebar-border">
-        <Button variant="ghost" className="w-full justify-start gap-3 text-muted-foreground hover:text-foreground cursor-pointer">
-          <Settings className="w-5 h-5" />
-          Settings
-        </Button>
-        <Button variant="ghost" className="w-full justify-start gap-3 text-muted-foreground hover:text-foreground hover:bg-destructive/10 hover:text-destructive cursor-pointer">
-          <LogOut className="w-5 h-5" />
-          Logout
-        </Button>
+      {/* ── Bottom: greeting + settings + logout ─────────────────────── */}
+      <div className="flex flex-col gap-1 px-2">
+        <p className="text-xs text-white/50 px-3 pb-1" style={textStyle}>
+          Welcome back, Jasper
+        </p>
+
+        <Link
+          href="/settings"
+          className={cn(
+            "flex items-center h-10 px-3 rounded-lg transition-colors duration-200",
+            pathname === "/settings"
+              ? "bg-white/15 text-white"
+              : "text-white hover:bg-white/10"
+          )}
+        >
+          <Settings className="w-5 h-5 shrink-0" />
+          <span className="ml-3 text-sm font-medium" style={textStyle}>
+            Settings
+          </span>
+        </Link>
+
+        <button className="flex items-center h-10 px-3 rounded-lg transition-colors duration-200 text-white hover:bg-white/10 w-full">
+          <LogOut className="w-5 h-5 shrink-0" />
+          <span className="ml-3 text-sm font-medium" style={textStyle}>
+            Logout
+          </span>
+        </button>
       </div>
+
     </div>
   );
 }

@@ -18,5 +18,5 @@ Base = declarative_base()
 
 def init_db():
     # Import here to avoid circular import
-    from app.db.models import Video, Frame, EmbeddingMetadata
+    from app.db.models import Video, Frame, EmbeddingMetadata, SearchEval
     Base.metadata.create_all(bind=engine)
